@@ -1,0 +1,59 @@
+PHẦN 1: PHÂN TÍCH VÀ ĐỀ XUẤT
+1. Input / Output
+Input:
+    productId
+    quantity
+    userId
+Output:
+    Thanh toán thành công:
+        Order = PAID
+        Trừ kho vĩnh viễn
+    Không thanh toán / quá thoi han:
+        Order = EXPIRED
+        Hoàn lại kho
+2. Vấn đề
+    Không thể dùng transaction giữ hàng 15 phút vì:
+        Gây khóa database lâu
+        Dễ deadlock
+        Giảm hiệu năng
+    Có nhiều người thao tác cùng lúc --> dễ sai lệch kho
+3. Giải pháp đề xuất
+    Giải pháp 1: Dùng trạng thái PENDING
+    Khi checkout:
+        Trừ kho ngay
+        Tạo Order = PENDING
+        Lưu thời gian hết hạn (15 phút)
+    Khi thanh toán:
+    Nếu còn hạn --> PAID
+    Nếu hết hạn --> từ chối
+    Giải pháp 2:
+        Scheduled Task
+            Tạo job chạy định kỳ
+    Tìm các order:
+        PENDING và đã hết hạn
+    Thực hiện:
+        Hoàn kho
+        Cập nhật EXPIRED
+
+
+
+PHẦN 2: SO SÁNH VÀ LỰA CHỌN
+So sánh
+    Tốc độ xử lý
+        Giải pháp 1: Nhanh
+        Giải pháp 2: Nhanh
+    Độ an toàn dữ liệu
+        Giải pháp 1: Trung bình
+        Giải pháp 2: Cao
+    Tài nguyên hệ thống
+        Giải pháp 1: Thấp
+        Giải pháp 2: Thấp
+    Độ phức tạp
+        Giải pháp 1: Đơn giản
+        Giải pháp 2: Trung bình
+
+Lựa chọn
+Chọn Giải pháp 2 (Scheduled Task) vì:
+    Tự động hoàn kho khi hết hạn
+    Không cần giữ transaction lâu
+    Phù hợp hệ thống có nhiều người dùng

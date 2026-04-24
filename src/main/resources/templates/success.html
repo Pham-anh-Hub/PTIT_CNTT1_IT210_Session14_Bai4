@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thành công</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 text-center">
+    <div class="alert alert-success shadow">
+        <h3>Đặt hàng thành công!</h3>
+        <p>Cảm ơn bạn đã mua hàng</p>
+    </div>
+
+    <a th:href="@{/buy}" class="btn btn-primary">
+        Tiếp tục mua
+    </a>
+</div>
+
+</body>
+</html>
